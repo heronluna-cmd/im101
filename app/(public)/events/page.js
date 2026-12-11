@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -43,7 +44,7 @@ const PROMO = {
   cta: "Send us a direct message to inquire or book your preferred date.",
 };
 
-// EVENT HIGHLIGHT POST (mga picture: public/7.jpg hanggang public/11.jpg)
+// EVENT HIGHLIGHT POST
 const POST = {
   title: "Afternoon Event @ Eventique Hall",
   caption:
@@ -58,7 +59,7 @@ const POST = {
   ],
 };
 
-// INTIMATE SETTING POST (mga picture: public/12.jpg hanggang public/16.jpg)
+// INTIMATE SETTING POST
 const POST2 = {
   title: "✨ Celebrate Every Moment in an Intimate Setting! ✨",
   intro:
@@ -79,7 +80,7 @@ const POST2 = {
   ],
 };
 
-// WEDDING POST (mga picture: public/18.jpg hanggang public/22.jpg)
+// WEDDING POST
 const POST3 = {
   title: "RAYMART 💍 LANI",
   caption:
@@ -129,7 +130,7 @@ const NAV = [
 function Photo({ image, className }) {
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br from-purple-200 via-purple-100 to-pink-100 ${className}`}
+      className={`relative overflow-hidden bg-[#EDE3D5] ${className}`}
     >
       {image.src ? (
         <Image
@@ -140,7 +141,7 @@ function Photo({ image, className }) {
           className="object-cover"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center text-purple-400">
+        <div className="flex h-full w-full items-center justify-center text-[#C6A15B]">
           <Icon name="calendar" className="h-8 w-8" />
         </div>
       )}
@@ -150,14 +151,18 @@ function Photo({ image, className }) {
 
 export default function EventsPage() {
   const pathname = usePathname();
-  const isActive = (href) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href) =>
+    pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-[#F4EBDD]">
       {/* DESKTOP TOP NAVBAR */}
-      <nav className="sticky top-0 z-40 hidden border-b border-gray-200 bg-white md:block">
+      <nav className="sticky top-0 z-40 hidden border-b border-[#E5D8C8] bg-[#FFFDF8] md:block">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-8">
-          <Link href="/dashboard" className="text-lg font-extrabold text-indigo-700">
+          <Link
+            href="/dashboard"
+            className="text-lg font-extrabold text-[#4A211F]"
+          >
             Eventique Hall
           </Link>
 
@@ -168,8 +173,8 @@ export default function EventsPage() {
                 href={item.href}
                 className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
                   isActive(item.href)
-                    ? "bg-purple-100 text-purple-700"
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-[#EDE3D5] text-[#4A211F]"
+                    : "text-[#89796D] hover:bg-[#F4EBDD] hover:text-[#4A211F]"
                 }`}
               >
                 <Icon name={item.icon} className="h-4 w-4" />
@@ -181,25 +186,27 @@ export default function EventsPage() {
       </nav>
 
       {/* MOBILE HEADER */}
-      <header className="flex items-center justify-between bg-white px-5 py-4 md:hidden">
+      <header className="flex items-center justify-between border-b border-[#E5D8C8] bg-[#FFFDF8] px-5 py-4 md:hidden">
         <Link
           href="/dashboard"
           aria-label="Back"
-          className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 text-purple-600"
+          className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EDE3D5] text-[#4A211F]"
         >
           <Icon name="back" className="h-5 w-5" />
         </Link>
-        <h1 className="text-lg font-bold text-gray-900">Package</h1>
+        <h1 className="text-lg font-bold text-[#4A211F]">Package</h1>
         <span className="h-10 w-10" />
       </header>
 
       {/* PAGE CONTENT */}
       <div className="mx-auto max-w-6xl px-4 pb-28 pt-5 md:px-8 md:pb-12 md:pt-10">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
-          {/* LEFT COLUMN: PHOTO GALLERY + BUDGET-FRIENDLY PROMO */}
+
+          {/* LEFT COLUMN: PHOTO GALLERY + PROMOTIONS */}
           <div className="space-y-6 self-start">
+
             {/* PHOTO GALLERY */}
-            <section className="overflow-hidden rounded-2xl bg-white p-2 shadow-md">
+            <section className="overflow-hidden rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-2 shadow-sm">
               <div className="grid grid-cols-2 gap-1.5">
                 <Photo image={IMAGES[0]} className="aspect-square rounded-xl" />
                 <Photo image={IMAGES[1]} className="aspect-square rounded-xl" />
@@ -211,26 +218,28 @@ export default function EventsPage() {
               </div>
             </section>
 
-            {/* BUDGET-FRIENDLY PROMO (6.jpg + text) */}
-            <section className="overflow-hidden rounded-2xl bg-white p-2 shadow-md">
+            {/* BUDGET-FRIENDLY PROMO */}
+            <section className="overflow-hidden rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-2 shadow-sm">
               <Photo image={PROMO.image} className="aspect-[4/3] rounded-xl" />
 
               <div className="p-3 md:p-4">
-                <span className="rounded-md bg-purple-100 px-2.5 py-1 text-[10px] font-semibold text-purple-700">
+                <span className="rounded-md bg-[#EDE3D5] px-2.5 py-1 text-[10px] font-semibold text-[#6B382B]">
                   Promo
                 </span>
 
-                <h2 className="mt-3 text-lg font-extrabold text-gray-900 md:text-xl">
+                <h2 className="mt-3 text-lg font-extrabold text-[#4A211F] md:text-xl">
                   {PROMO.title}
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">{PROMO.intro}</p>
+                <p className="mt-2 text-sm text-[#89796D]">
+                  {PROMO.intro}
+                </p>
 
                 <ul className="mt-4 space-y-2">
                   {PROMO.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm font-medium text-gray-900"
+                      className="flex items-start gap-2 text-sm font-medium text-[#42332D]"
                     >
                       <span aria-hidden="true">✅</span>
                       <span>{item}</span>
@@ -238,24 +247,26 @@ export default function EventsPage() {
                   ))}
                 </ul>
 
-                <p className="mt-4 text-sm text-gray-500">{PROMO.outro}</p>
+                <p className="mt-4 text-sm text-[#89796D]">
+                  {PROMO.outro}
+                </p>
 
-                <p className="mt-3 flex items-start gap-2 text-sm font-semibold text-indigo-700">
+                <p className="mt-3 flex items-start gap-2 text-sm font-semibold text-[#6B382B]">
                   <span aria-hidden="true">📩</span>
                   <span>{PROMO.cta}</span>
                 </p>
 
                 <Link
                   href="/reservations"
-                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-700 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-800"
+                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#4A211F] py-3 text-sm font-semibold text-[#FFFDF8] shadow-sm transition hover:bg-[#6B382B]"
                 >
                   Reserve This Package
                 </Link>
               </div>
             </section>
 
-            {/* WEDDING POST (kapareho ng size sa ibang cards) */}
-            <section className="overflow-hidden rounded-2xl bg-white p-2 shadow-md">
+            {/* WEDDING POST */}
+            <section className="overflow-hidden rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-2 shadow-sm">
               <div className="grid grid-cols-2 gap-1.5">
                 <Photo image={POST3.images[0]} className="aspect-square rounded-xl" />
                 <Photo image={POST3.images[1]} className="aspect-square rounded-xl" />
@@ -267,19 +278,21 @@ export default function EventsPage() {
               </div>
 
               <div className="p-3 md:p-4">
-                <span className="rounded-md bg-purple-100 px-2.5 py-1 text-[10px] font-semibold text-purple-700">
+                <span className="rounded-md bg-[#EDE3D5] px-2.5 py-1 text-[10px] font-semibold text-[#6B382B]">
                   Event Highlight
                 </span>
 
-                <h2 className="mt-3 text-lg font-extrabold text-gray-900 md:text-xl">
+                <h2 className="mt-3 text-lg font-extrabold text-[#4A211F] md:text-xl">
                   {POST3.title}
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">{POST3.caption}</p>
+                <p className="mt-2 text-sm text-[#89796D]">
+                  {POST3.caption}
+                </p>
 
                 <Link
                   href="/reservations"
-                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-700 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-800"
+                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#4A211F] py-3 text-sm font-semibold text-[#FFFDF8] shadow-sm transition hover:bg-[#6B382B]"
                 >
                   Reserve This Package
                 </Link>
@@ -287,64 +300,75 @@ export default function EventsPage() {
             </section>
           </div>
 
-          {/* RIGHT COLUMN: PACKAGE DETAILS + EVENT HIGHLIGHT */}
+          {/* RIGHT COLUMN: PACKAGE DETAILS + EVENT HIGHLIGHTS */}
           <div className="space-y-6 self-start">
+
+            {/* PACKAGE DETAILS */}
             <section>
-            <div className="rounded-2xl bg-white p-5 shadow-md md:p-6">
-              <span className="rounded-md bg-purple-100 px-2.5 py-1 text-[10px] font-semibold text-purple-700">
-                Package
-              </span>
+              <div className="rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-5 shadow-sm md:p-6">
+                <span className="rounded-md bg-[#EDE3D5] px-2.5 py-1 text-[10px] font-semibold text-[#6B382B]">
+                  Package
+                </span>
 
-              <h1 className="mt-3 text-2xl font-extrabold text-gray-900 md:text-3xl">
-                {PACKAGE.name} 🎉
-              </h1>
+                <h1 className="mt-3 text-2xl font-extrabold text-[#4A211F] md:text-3xl">
+                  {PACKAGE.name} 🎉
+                </h1>
 
-              <p className="mt-2 text-sm text-gray-500">{PACKAGE.tagline}</p>
+                <p className="mt-2 text-sm text-[#89796D]">
+                  {PACKAGE.tagline}
+                </p>
 
-              {PACKAGE.price && (
-                <p className="mt-3 text-xl font-extrabold text-indigo-700">{PACKAGE.price}</p>
-              )}
+                {PACKAGE.price && (
+                  <p className="mt-3 text-xl font-extrabold text-[#6B382B]">
+                    {PACKAGE.price}
+                  </p>
+                )}
 
-              <h2 className="mb-3 mt-6 text-base font-bold text-indigo-900">
-                {"What's Included?"}
-              </h2>
+                <h2 className="mb-3 mt-6 text-base font-bold text-[#4A211F]">
+                  {"What's Included?"}
+                </h2>
 
-              <ul className="space-y-4">
-                {INCLUDED.map((item) => (
-                  <li key={item.title} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-600">
-                      <Icon name="check" className="h-4 w-4" />
+                <ul className="space-y-4">
+                  {INCLUDED.map((item) => (
+                    <li key={item.title} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EDE3D5] text-[#6B382B]">
+                        <Icon name="check" className="h-4 w-4" />
+                      </span>
+
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[#42332D]">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-xs text-[#89796D] md:text-sm">
+                          {item.text}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {PACKAGE.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[#E5D8C8] bg-[#F4EBDD] px-3 py-1 text-[11px] font-medium text-[#6B382B]"
+                    >
+                      #{tag}
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-gray-900">{item.title}</p>
-                      <p className="mt-0.5 text-xs text-gray-500 md:text-sm">{item.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                  ))}
+                </div>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {PACKAGE.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-purple-50 px-3 py-1 text-[11px] font-medium text-indigo-700"
-                  >
-                    #{tag}
-                  </span>
-                ))}
+                <Link
+                  href="/reservations"
+                  className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#4A211F] py-3 text-sm font-semibold text-[#FFFDF8] shadow-sm transition hover:bg-[#6B382B]"
+                >
+                  Reserve This Package
+                </Link>
               </div>
+            </section>
 
-              <Link
-                href="/reservations"
-                className="mt-6 flex w-full items-center justify-center rounded-xl bg-indigo-700 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-800"
-              >
-                Reserve This Package
-              </Link>
-            </div>
-          </section>
-
-            {/* EVENT HIGHLIGHT POST (kapareho ng size sa ibang cards) */}
-            <section className="overflow-hidden rounded-2xl bg-white p-2 shadow-md">
+            {/* EVENT HIGHLIGHT POST */}
+            <section className="overflow-hidden rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-2 shadow-sm">
               <div className="grid grid-cols-2 gap-1.5">
                 <Photo image={POST.images[0]} className="aspect-square rounded-xl" />
                 <Photo image={POST.images[1]} className="aspect-square rounded-xl" />
@@ -356,29 +380,33 @@ export default function EventsPage() {
               </div>
 
               <div className="p-3 md:p-4">
-                <span className="rounded-md bg-purple-100 px-2.5 py-1 text-[10px] font-semibold text-purple-700">
+                <span className="rounded-md bg-[#EDE3D5] px-2.5 py-1 text-[10px] font-semibold text-[#6B382B]">
                   Event Highlight
                 </span>
 
-                <h2 className="mt-3 text-lg font-extrabold text-gray-900 md:text-xl">
+                <h2 className="mt-3 text-lg font-extrabold text-[#4A211F] md:text-xl">
                   {POST.title}
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">{POST.caption}</p>
+                <p className="mt-2 text-sm text-[#89796D]">
+                  {POST.caption}
+                </p>
 
-                <p className="mt-3 text-sm font-bold text-indigo-900">{POST.name}</p>
+                <p className="mt-3 text-sm font-bold text-[#4A211F]">
+                  {POST.name}
+                </p>
 
                 <Link
                   href="/reservations"
-                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-700 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-800"
+                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#4A211F] py-3 text-sm font-semibold text-[#FFFDF8] shadow-sm transition hover:bg-[#6B382B]"
                 >
                   Reserve This Package
                 </Link>
               </div>
             </section>
 
-            {/* INTIMATE SETTING POST (kapareho ng size sa ibang cards) */}
-            <section className="overflow-hidden rounded-2xl bg-white p-2 shadow-md">
+            {/* INTIMATE SETTING POST */}
+            <section className="overflow-hidden rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-2 shadow-sm">
               <div className="grid grid-cols-2 gap-1.5">
                 <Photo image={POST2.images[0]} className="aspect-square rounded-xl" />
                 <Photo image={POST2.images[1]} className="aspect-square rounded-xl" />
@@ -390,23 +418,27 @@ export default function EventsPage() {
               </div>
 
               <div className="p-3 md:p-4">
-                <span className="rounded-md bg-purple-100 px-2.5 py-1 text-[10px] font-semibold text-purple-700">
+                <span className="rounded-md bg-[#EDE3D5] px-2.5 py-1 text-[10px] font-semibold text-[#6B382B]">
                   Event Highlight
                 </span>
 
-                <h2 className="mt-3 text-lg font-extrabold text-gray-900 md:text-xl">
+                <h2 className="mt-3 text-lg font-extrabold text-[#4A211F] md:text-xl">
                   {POST2.title}
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-500">{POST2.intro}</p>
+                <p className="mt-2 text-sm text-[#89796D]">
+                  {POST2.intro}
+                </p>
 
-                <p className="mt-3 text-sm text-gray-500">{POST2.body}</p>
+                <p className="mt-3 text-sm text-[#89796D]">
+                  {POST2.body}
+                </p>
 
                 <ul className="mt-4 space-y-2">
                   {POST2.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm font-medium text-gray-900"
+                      className="flex items-start gap-2 text-sm font-medium text-[#42332D]"
                     >
                       <span aria-hidden="true">💕</span>
                       <span>{item}</span>
@@ -416,7 +448,7 @@ export default function EventsPage() {
 
                 <Link
                   href="/reservations"
-                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-700 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-800"
+                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#4A211F] py-3 text-sm font-semibold text-[#FFFDF8] shadow-sm transition hover:bg-[#6B382B]"
                 >
                   Reserve This Package
                 </Link>
@@ -427,13 +459,15 @@ export default function EventsPage() {
       </div>
 
       {/* MOBILE BOTTOM NAV */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-center justify-around rounded-t-2xl border border-gray-200 bg-white px-3 py-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-center justify-around rounded-t-2xl border border-[#E5D8C8] bg-[#FFFDF8] px-3 py-2 shadow-[0_-4px_16px_rgba(74,33,31,0.08)] md:hidden">
         {NAV.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className={`flex flex-col items-center gap-0.5 text-[10px] font-medium text-purple-700 ${
-              isActive(item.href) ? "[&>svg]:fill-purple-200" : ""
+            className={`flex flex-col items-center gap-0.5 text-[10px] font-medium transition ${
+              isActive(item.href)
+                ? "text-[#4A211F]"
+                : "text-[#89796D]"
             }`}
           >
             <Icon name={item.icon} className="h-6 w-6" />

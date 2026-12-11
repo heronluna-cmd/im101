@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -125,13 +126,13 @@ function groupLabel(key) {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-indigo-500";
+  "w-full rounded-lg border border-[#E5D8C8] bg-[#FFFDF8] px-3 py-2.5 text-sm text-[#42332D] outline-none placeholder:text-[#A99A8D] focus:border-[#C6A15B] focus:ring-2 focus:ring-[#C6A15B]/15";
 
 function Field({ label, error, children }) {
   return (
     <div>
       <label className="block">
-        <span className="mb-1.5 block text-xs font-bold text-gray-900">
+        <span className="mb-1.5 block text-xs font-bold text-[#42332D]">
           {label}
         </span>
         {children}
@@ -349,11 +350,14 @@ export default function CalendarPage() {
   });
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-[#F4EBDD]">
       {/* DESKTOP TOP NAVBAR */}
-      <nav className="sticky top-0 z-40 hidden border-b border-gray-200 bg-white md:block">
+      <nav className="sticky top-0 z-40 hidden border-b border-[#E5D8C8] bg-[#FFFDF8] md:block">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-8">
-          <Link href="/dashboard" className="text-lg font-extrabold text-indigo-700">
+          <Link
+            href="/dashboard"
+            className="text-lg font-extrabold text-[#4A211F]"
+          >
             Eventique Hall
           </Link>
 
@@ -367,8 +371,8 @@ export default function CalendarPage() {
                   href={item.href}
                   className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
                     active
-                      ? "bg-purple-100 text-purple-700"
-                      : "text-gray-600 hover:bg-gray-100"
+                      ? "bg-[#EDE3D5] text-[#4A211F]"
+                      : "text-[#89796D] hover:bg-[#F4EBDD] hover:text-[#4A211F]"
                   }`}
                 >
                   <Icon name={item.icon} className="h-4 w-4" />
@@ -381,16 +385,16 @@ export default function CalendarPage() {
       </nav>
 
       {/* MOBILE HEADER */}
-      <header className="flex items-center justify-between bg-white px-5 py-4 md:hidden">
+      <header className="flex items-center justify-between border-b border-[#E5D8C8] bg-[#FFFDF8] px-5 py-4 md:hidden">
         <button
           type="button"
           aria-label="Menu"
-          className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 text-purple-600"
+          className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EDE3D5] text-[#4A211F]"
         >
           <Icon name="menu" className="h-5 w-5" />
         </button>
 
-        <h1 className="text-lg font-bold text-gray-900">Calendar</h1>
+        <h1 className="text-lg font-bold text-[#4A211F]">Calendar</h1>
 
         <span className="h-10 w-10" />
       </header>
@@ -399,8 +403,8 @@ export default function CalendarPage() {
       <div className="mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-8 md:pb-12 md:pt-10">
         {/* PAGE TITLE (DESKTOP) */}
         <div className="mb-6 hidden md:block">
-          <h1 className="text-3xl font-extrabold text-gray-900">Calendar</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-3xl font-extrabold text-[#4A211F]">Calendar</h1>
+          <p className="mt-1 text-sm text-[#89796D]">
             Browse your events by date. Click a day to see what is scheduled,
             or add, edit and delete events.
           </p>
@@ -408,19 +412,19 @@ export default function CalendarPage() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
           {/* CALENDAR CARD */}
-          <section className="self-start rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:p-6">
+          <section className="self-start rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-4 shadow-[0_4px_16px_rgba(74,33,31,0.07)] md:p-6">
             {/* MONTH SWITCHER */}
             <div className="mb-4 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => changeMonth(-1)}
                 aria-label="Previous month"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-indigo-700 hover:bg-purple-100"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#4A211F] transition hover:bg-[#EDE3D5]"
               >
                 <Icon name="back" className="h-5 w-5" />
               </button>
 
-              <h2 className="text-base font-bold text-gray-900 md:text-lg">
+              <h2 className="text-base font-bold text-[#4A211F] md:text-lg">
                 {monthLabel}
               </h2>
 
@@ -428,14 +432,14 @@ export default function CalendarPage() {
                 type="button"
                 onClick={() => changeMonth(1)}
                 aria-label="Next month"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-indigo-700 hover:bg-purple-100"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#4A211F] transition hover:bg-[#EDE3D5]"
               >
                 <Icon name="next" className="h-5 w-5" />
               </button>
             </div>
 
             {/* WEEKDAYS */}
-            <div className="grid grid-cols-7 text-center text-[10px] font-semibold text-gray-500 md:text-xs">
+            <div className="grid grid-cols-7 text-center text-[10px] font-semibold text-[#89796D] md:text-xs">
               {WEEKDAYS.map((day) => (
                 <span key={day} className="py-2">
                   {day}
@@ -460,14 +464,16 @@ export default function CalendarPage() {
                     onClick={() => pickDay(cell)}
                     className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold transition md:h-12 md:w-12 md:text-sm ${
                       highlighted
-                        ? "bg-indigo-700 text-white hover:bg-indigo-800"
+                        ? "bg-[#4A211F] text-[#FFFDF8] hover:bg-[#6B382B]"
                         : isToday
-                        ? "text-indigo-700 underline underline-offset-4 hover:bg-purple-100"
+                        ? "text-[#4A211F] underline underline-offset-4 hover:bg-[#EDE3D5]"
                         : cell.current
-                        ? "text-gray-700 hover:bg-purple-100"
-                        : "text-gray-300"
+                        ? "text-[#42332D] hover:bg-[#EDE3D5]"
+                        : "text-[#C7BDB2] hover:bg-[#F4EBDD]"
                     } ${
-                      isSelected ? "ring-2 ring-purple-400 ring-offset-2" : ""
+                      isSelected
+                        ? "ring-2 ring-[#C6A15B] ring-offset-2 ring-offset-[#FFFDF8]"
+                        : ""
                     }`}
                   >
                     {cell.date.getDate()}
@@ -477,19 +483,19 @@ export default function CalendarPage() {
             </div>
 
             {/* LEGEND */}
-            <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-gray-100 pt-4 text-xs text-gray-500">
+            <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-[#E5D8C8] pt-4 text-xs text-[#89796D]">
               <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-indigo-700" />
+                <span className="h-3 w-3 rounded-full bg-[#4A211F]" />
                 Has event
               </span>
               <span className="flex items-center gap-2">
-                <span className="text-xs font-bold text-indigo-700 underline underline-offset-4">
+                <span className="text-xs font-bold text-[#4A211F] underline underline-offset-4">
                   {TODAY.getDate()}
                 </span>
                 Today
               </span>
               <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full ring-2 ring-purple-400" />
+                <span className="h-3 w-3 rounded-full ring-2 ring-[#C6A15B]" />
                 Selected day
               </span>
             </div>
@@ -498,7 +504,7 @@ export default function CalendarPage() {
           {/* EVENTS PANEL */}
           <section>
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-bold text-gray-900">
+              <h2 className="text-lg font-bold text-[#4A211F]">
                 {selected
                   ? "Events on " +
                     parseKey(selected).toLocaleDateString("en-US", {
@@ -513,7 +519,7 @@ export default function CalendarPage() {
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
-                    className="text-xs font-semibold text-indigo-700 hover:underline"
+                    className="text-xs font-semibold text-[#6B382B] hover:underline"
                   >
                     Show all
                   </button>
@@ -522,7 +528,7 @@ export default function CalendarPage() {
                 <button
                   type="button"
                   onClick={openCreate}
-                  className="flex items-center gap-1.5 rounded-full bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-md transition hover:bg-indigo-800"
+                  className="flex items-center gap-1.5 rounded-full bg-[#4A211F] px-4 py-2 text-xs font-bold text-[#FFFDF8] shadow-md transition hover:bg-[#6B382B]"
                 >
                   <SvgIcon className="h-4 w-4">
                     <path d="M12 5v14M5 12h14" />
@@ -534,15 +540,15 @@ export default function CalendarPage() {
 
             <div className="space-y-5">
               {Object.keys(groups).length === 0 && (
-                <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-12 text-center">
-                  <p className="text-sm text-gray-400">
+                <div className="rounded-2xl border border-dashed border-[#D8C8B6] bg-[#FFFDF8] py-12 text-center">
+                  <p className="text-sm text-[#89796D]">
                     {selected ? "No events on this day." : "No upcoming events."}
                   </p>
                   {selected && (
                     <button
                       type="button"
                       onClick={openCreate}
-                      className="mt-3 text-xs font-bold text-indigo-700 hover:underline"
+                      className="mt-3 text-xs font-bold text-[#6B382B] hover:underline"
                     >
                       + Add an event on this day
                     </button>
@@ -553,7 +559,7 @@ export default function CalendarPage() {
               {Object.entries(groups).map(([key, events]) => (
                 <div key={key}>
                   {!selected && (
-                    <h3 className="mb-2 px-1 text-xs font-bold text-indigo-700 md:text-sm">
+                    <h3 className="mb-2 px-1 text-xs font-bold text-[#6B382B] md:text-sm">
                       {groupLabel(key)}
                     </h3>
                   )}
@@ -565,7 +571,7 @@ export default function CalendarPage() {
                       return (
                         <article
                           key={event.id}
-                          className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm transition hover:shadow-md"
+                          className="flex items-center gap-3 rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-3 shadow-[0_3px_12px_rgba(74,33,31,0.05)] transition hover:shadow-[0_5px_16px_rgba(74,33,31,0.09)]"
                         >
                           {/* IMAGE */}
                           <EventImage
@@ -574,13 +580,13 @@ export default function CalendarPage() {
                           />
 
                           {/* DATE BLOCK */}
-                          <div className="flex h-24 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-purple-100 text-purple-700 md:h-28 md:w-16">
+                          <div className="flex h-24 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[#EDE3D5] text-[#6B382B] md:h-28 md:w-16">
                             <span className="text-[10px] md:text-xs">
                               {date.toLocaleDateString("en-US", {
                                 month: "short",
                               })}
                             </span>
-                            <span className="text-xl font-extrabold text-gray-900 md:text-2xl">
+                            <span className="text-xl font-extrabold text-[#4A211F] md:text-2xl">
                               {date.getDate()}
                             </span>
                             <span className="text-[10px] md:text-xs">
@@ -592,11 +598,11 @@ export default function CalendarPage() {
 
                           {/* DETAILS */}
                           <div className="min-w-0 flex-1">
-                            <h4 className="text-sm font-bold text-gray-900 md:text-base">
+                            <h4 className="text-sm font-bold text-[#42332D] md:text-base">
                               {event.title}
                             </h4>
 
-                            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-gray-500 md:text-xs">
+                            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#89796D] md:text-xs">
                               <Icon
                                 name="clock"
                                 className="h-3.5 w-3.5 shrink-0"
@@ -604,7 +610,7 @@ export default function CalendarPage() {
                               {timeRange(event)}
                             </p>
 
-                            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-gray-500 md:text-xs">
+                            <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#89796D] md:text-xs">
                               <Icon
                                 name="pin"
                                 className="h-3.5 w-3.5 shrink-0"
@@ -619,7 +625,7 @@ export default function CalendarPage() {
                               <Link
                                 href="/bookings"
                                 aria-label={"Edit " + event.title + " in Bookings"}
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-indigo-700 hover:bg-purple-100"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B382B] transition hover:bg-[#EDE3D5]"
                               >
                                 <SvgIcon className="h-4 w-4">
                                   <path d="M4 20h4L19 9l-4-4L4 16z" />
@@ -631,7 +637,7 @@ export default function CalendarPage() {
                                 type="button"
                                 onClick={() => openEdit(event)}
                                 aria-label={"Edit " + event.title}
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-indigo-700 hover:bg-purple-100"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B382B] transition hover:bg-[#EDE3D5]"
                               >
                                 <SvgIcon className="h-4 w-4">
                                   <path d="M4 20h4L19 9l-4-4L4 16z" />
@@ -644,7 +650,7 @@ export default function CalendarPage() {
                               type="button"
                               onClick={() => setToDelete(event)}
                               aria-label={"Delete " + event.title}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-red-500 hover:bg-red-50"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg text-red-500 transition hover:bg-red-50"
                             >
                               <SvgIcon className="h-4 w-4">
                                 <path d="M4 7h16" />
@@ -668,7 +674,7 @@ export default function CalendarPage() {
       {/* ADD / EDIT MODAL */}
       {modal && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#241512]/50 p-4 sm:items-center"
           onClick={closeModal}
         >
           <form
@@ -678,11 +684,11 @@ export default function CalendarPage() {
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleSave}
             noValidate
-            className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl bg-white p-5 shadow-xl"
+            className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-5 shadow-xl"
           >
             <h2
               id="event-modal-title"
-              className="text-lg font-bold text-gray-900"
+              className="text-lg font-bold text-[#4A211F]"
             >
               {modal.mode === "edit" ? "Edit Event" : "Add Event"}
             </h2>
@@ -757,13 +763,13 @@ export default function CalendarPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-100"
+                className="rounded-lg px-4 py-2.5 text-sm font-semibold text-[#89796D] transition hover:bg-[#EDE3D5]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-800"
+                className="rounded-lg bg-[#4A211F] px-5 py-2.5 text-sm font-bold text-[#FFFDF8] transition hover:bg-[#6B382B]"
               >
                 {modal.mode === "edit" ? "Save Changes" : "Add Event"}
               </button>
@@ -775,7 +781,7 @@ export default function CalendarPage() {
       {/* DELETE CONFIRMATION */}
       {toDelete && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#241512]/50 p-4"
           onClick={() => setToDelete(null)}
         >
           <div
@@ -783,12 +789,12 @@ export default function CalendarPage() {
             aria-modal="true"
             aria-labelledby="delete-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl"
+            className="w-full max-w-sm rounded-2xl border border-[#E5D8C8] bg-[#FFFDF8] p-5 shadow-xl"
           >
-            <h2 id="delete-title" className="text-lg font-bold text-gray-900">
+            <h2 id="delete-title" className="text-lg font-bold text-[#4A211F]">
               Delete event?
             </h2>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#89796D]">
               {"\""}
               {toDelete.title}
               {"\""}{" "}
@@ -801,14 +807,14 @@ export default function CalendarPage() {
               <button
                 type="button"
                 onClick={() => setToDelete(null)}
-                className="rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-100"
+                className="rounded-lg px-4 py-2.5 text-sm font-semibold text-[#89796D] transition hover:bg-[#EDE3D5]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmDelete}
-                className="rounded-lg bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700"
+                className="rounded-lg bg-red-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-red-800"
               >
                 Delete
               </button>
@@ -818,7 +824,7 @@ export default function CalendarPage() {
       )}
 
       {/* MOBILE BOTTOM NAV */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-center justify-around rounded-t-2xl border border-gray-200 bg-white px-3 py-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-md items-center justify-around rounded-t-2xl border border-[#E5D8C8] bg-[#FFFDF8] px-3 py-2 shadow-[0_-4px_16px_rgba(74,33,31,0.08)] md:hidden">
         {NAV.map((item) => {
           const active = item.href === "/calendar";
 
@@ -826,11 +832,14 @@ export default function CalendarPage() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-0.5 text-[10px] font-medium text-purple-700 ${
-                active ? "[&>svg]:fill-purple-200" : ""
+              className={`flex flex-col items-center gap-0.5 text-[10px] font-medium ${
+                active ? "text-[#4A211F]" : "text-[#89796D]"
               }`}
             >
-              <Icon name={item.icon} className="h-6 w-6" />
+              <Icon
+                name={item.icon}
+                className={`h-6 w-6 ${active ? "text-[#4A211F]" : ""}`}
+              />
               {item.label}
             </Link>
           );

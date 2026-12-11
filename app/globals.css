@@ -1,8 +1,28 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   EVENTIQUE - BRAND DESIGN SYSTEM
+   ========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --brand-primary: #4A211F;
+  --brand-secondary: #6B382B;
+  --brand-accent: #C6A15B;
+
+  /* Background Colors */
+  --background: #F4EBDD;
+  --surface: #FFFDF8;
+  --surface-muted: #EDE3D5;
+
+  /* Text Colors */
+  --foreground: #42332D;
+  --text-muted: #89796D;
+
+  /* Borders and Effects */
+  --border: #E5D8C8;
+  --shadow: 0 4px 16px rgba(74, 33, 31, 0.07);
 }
 
 @theme inline {
@@ -12,15 +32,68 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL STYLING
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* =========================================
+   REUSABLE COMPONENT STYLES
+   ========================================= */
+
+.eventique-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.eventique-button {
+  background: var(--brand-primary);
+  color: #FFFDF8;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.eventique-button:hover {
+  background: var(--brand-secondary);
+}
+
+.eventique-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--foreground);
+  outline: none;
+}
+
+.eventique-input:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.15);
+}
+
+/* =========================================
+   SELECTION AND SCROLLBAR
+   ========================================= */
+
+::selection {
+  background: var(--brand-accent);
+  color: var(--brand-primary);
 }
